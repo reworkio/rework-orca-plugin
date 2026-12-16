@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "declarative",
+  "id": "rework-proof-and-scan",
+  "name": "REWORK Proof and Scan",
+  "version": "1.0.0",
+  "description": "Gives the agents Orca launches two MCP servers: rework-proof checks a REWORKIO certificate or credential, and rework-scan checks an n8n, Make or Zapier export for keys before it is shared.",
+  "author": { "name": "REWORKIO", "url": "https://reworkio.com" },
+  "repository": "https://github.com/reworkio/rework-orca-plugin",
+  "license": "MIT",
+  "homepage": "https://reworkio.com/docs/building-with-ai-agents",
+  "engines": { "orca": ">=1.4.276" },
+  "contributes": {
+    "mcpServers": [
+      { "name": "rework-proof", "command": "npx", "args": ["-y", "@reworkdigital.io/rework-proof-mcp"] },
+      { "name": "rework-scan", "command": "npx", "args": ["-y", "@reworkio/rework-scan", "mcp"] }
+    ]
+  }
+}
